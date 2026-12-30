@@ -104,6 +104,27 @@ jobs:
           if (!ready) throw new Error('npm has not exposed the release yet; rerun this workflow to finish');
           console.log(pkg.name + '@' + pkg.version + ' is available as latest');
           JS
+      - name: Publish to the MCP Registry
+        if: steps.current.outputs.current == 'true'
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+          PUBLISHER_VERSION: v1.8.63
+          PUBLISHER_SHA256: f941fe70294f400d98705b584c889d68172409eca22b392cc1e0a59eaf2ae043
+        run: |
+          name=$(jq -r .name server.json)
+          url="https://registry.modelcontextprotocol.io/v0.1/servers/$(jq -rn --arg n "$name" '$n|@uri')/versions/$VERSION"
+          status=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$url")
+          if [ "$status" = 200 ]; then
+            echo "$name $VERSION is already in the registry"
+            exit 0
+          fi
+          test "$(jq -r .version server.json)" = "$VERSION"
+          tool=$(mktemp -d)
+          curl -fsSL --max-time 120 -o "$tool/publisher.tar.gz" "https://github.com/modelcontextprotocol/registry/releases/download/$PUBLISHER_VERSION/mcp-publisher_linux_amd64.tar.gz"
+          echo "$PUBLISHER_SHA256  $tool/publisher.tar.gz" | sha256sum --check --strict
+          tar -xzf "$tool/publisher.tar.gz" -C "$tool" mcp-publisher
+          "$tool/mcp-publisher" login github-oidc
+          "$tool/mcp-publisher" publish
       - name: Create the GitHub release
         if: steps.current.outputs.current == 'true'
         env:
