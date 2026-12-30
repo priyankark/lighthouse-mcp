@@ -14,7 +14,7 @@ An MCP server that wraps around Google's Lighthouse tool to help measure various
 
 ### Option 1: From MCP Registry (Recommended)
 
-This server is available in the [Model Context Protocol Registry](https://registry.modelcontextprotocol.io/servers/io.github.priyankark/lighthouse-mcp). Install it using your MCP client or Claude Desktop.
+This server is available in the [Model Context Protocol Registry](https://registry.modelcontextprotocol.io/?q=io.github.priyankark/lighthouse-mcp). Install it using your MCP client or Claude Desktop.
 
 ### Option 2: Using npx
 
