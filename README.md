@@ -2,6 +2,8 @@
 
 An MCP server that wraps around Google's Lighthouse tool to help measure various performance metrics for web pages.
 
+**Also checking accessibility?** Try [a11y-mcp](https://github.com/priyankark/a11y-mcp), which runs axe-core accessibility audits from your AI assistant. The two servers work well side by side.
+
 ## Features
 
 - Run comprehensive Lighthouse audits on any URL
